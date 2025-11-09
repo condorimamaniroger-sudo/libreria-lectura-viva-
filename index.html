@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería Lectura Viva</title>
+    
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3554/3554035.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="header">
+        <div class="header-title" onclick="toggleMenu()">
+            <img src="https://cdn-icons-png.flaticon.com/512/3554/3554035.png" alt="Logo de un libro abierto con estrellas" class="logo">
+            <h1>Librería Lectura Viva</h1>
+            <span class="menu-icon" aria-label="Abrir menú de navegación">☰</span>
+        </div>
+        
+        <nav id="nav-menu" role="navigation">
+            <a href="#sobre-nosotros" onclick="showSection('sobre-nosotros')">Inicio</a>
+            <a href="#libros" onclick="showSection('libros')">Libros</a>
+            <a href="#ubicacion" onclick="showSection('ubicacion')">Ubicación/Contacto</a>
+            <a href="#" onclick="openAdminModal()">Administrador</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="sobre-nosotros" class="section active" aria-labelledby="inicio-titulo">
+            <div class="carousel-container">
+                <div class="main-carousel">
+                    </div>
+                <div class="carousel-dots"></div>
+                <div class="welcome-overlay">
+                    <h2 id="inicio-titulo">Explora Nuestros ambientes</h2>
+                    <p>Una gran colección, única de libros.</p>
+                </div>
+            </div>
+
+            <div class="intro-cards-row type-a">
+                <div class="intro-card">
+                    <h3>Misión </h3>
+                    <p>Nuestra misión es llevar la mejor literatura,hasta los hogares.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Géneros Únicos</h3>
+                    <p>Desde la fantasía hasta grandes clasicosde la literatura, tenemos un género para cada mente .</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Ambientes</h3>
+                    <p>Nuestros ambientes confortaqbles y comodos</p>
+                </div>
+            </div>
+
+            <div class="intro-cards-row type-b">
+                <div class="mixed-card">
+                    <img src='https://elfulgor.com/images/2022/07/05/biblioteca3_large.jpg' alt="Vista futurista">
+                    <div class="card-text">
+                        <h4>Tecnología y Futuro</h4>
+                        <p>Libros que exploran las fronteras de la ciencia y la tecnología. ¿Preparado para el mañana?</p>
+                    </div>
+                </div>
+                <div class="mixed-card reverse">
+                    <div class="card-text">
+                        <h4>Clásicos Estelares</h4>
+                        <p>Redescubre las joyas de la literatura, envueltas en la atmósfera de nuestro espacio personal.</p>
+                    </div>
+                    <img src="https://lapatria.bo/wp-content/uploads/2022/04/BIBLIOTECA-990x557.jpeg" alt="Libros antiguos y una vela">
+                </div>
+                <div class="mixed-card">
+                    <img src="https://elfulgor.com/images/2022/07/08/BIBLIO2_large.jpg" alt="Persona escribiendo">
+                    <div class="card-text">
+                        <h4>Conoce a los Autores</h4>
+                        <p>Biografías y entrevistas con las mentes maestras que dan vida a otros mundos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="libros" class="section" aria-labelledby="libros-titulo">
+            <div class="libros-intro">
+                <div class="catalogo-fondo">
+                    <h2 id="libros-titulo">Catálogo de Libros</h2>
+                </div>
+            </div>
+            
+            <div class="buscador">
+                <label for="searchInput" class="sr-only">Buscar libros</label>
+                <input type="text" id="searchInput" placeholder="Buscar por título, autor o género..." onkeyup="filterBooks()">
+            </div>
+            
+            <div id="generalCarousel" role="region" aria-label="Carrusel de libros destacados"></div>
+            <div id="carruseles" role="region" aria-label="Categorías de libros"></div>
+        </section>
+
+
+     
+        <section id="ubicacion" class="section" aria-labelledby="ubicacion-titulo">
+           <h2 id="ubicacion-titulo">Ubicación y Contacto</h2>
+             <div class="ubicacion-contenido-principal">
+             <div class="contacto-mapa-flex">
+             <div class="map-container">
+     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.210512683838!2d-67.11303252445037!3d-17.97152068285511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e728612b7a8af7%3A0x2d3493e8006e00b8!2sC.%20Adolfo%20Mier%20820%2C%20Oruro%2C%20Bolivia!5e0!3m2!1ses!2sbo!4v1709249764506!5m2!1ses!2sbo"  width="100%"  height="400" 
+    style="border:0;"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgradetitle="Mapa de la librería Lectura Viva">
+        </iframe>
+      </div>
+      
+      <div class="ubicacion-qr-datos">
+        <div class="qr-box">
+          <h3>Contáctanos al instante</h3>
+          <img id="whatsappQr" src="" alt="Código QR de WhatsApp">
+          <p class="qr-label">Escanea para chatear</p>
+        </div>
+
+        <div class="datos-box">
+          <h3>Nuestros Datos</h3>
+          <p><strong>Correo:</strong> info@lecturaviva.com</p>
+          <p><strong>Teléfono:</strong> +591 72318050</p>
+          <p><strong>Dirección:</strong> Avenida Adolfo mier y junin</p>
+        </div>
+      </div>
+    </div> 
+
+
+    
+  </div>
+</section>
+
+        <section id="administrador" class="section" aria-labelledby="administrador-titulo">
+            <h2 id="administrador-titulo">Panel de Administración</h2>
+            <div id="adminPanel" class="hidden">
+                
+                <div class="admin-actions">
+                    <button onclick="openChangePassModal()">Cambiar Contraseña</button>
+                    </div>
+                
+                <h3>Agregar/Editar Libro</h3>
+                <form id="bookForm" onsubmit="addBook(event)" aria-label="Formulario para agregar o editar libros">
+                    <input type="hidden" id="editingIndex"> <label for="bookTitle" class="sr-only">Título del libro</label>
+                    <input type="text" id="bookTitle" placeholder="Título" required>
+                    
+                    <label for="bookAuthor" class="sr-only">Autor del libro</label>
+                    <input type="text" id="bookAuthor" placeholder="Autor" required>
+                    
+                    <label for="bookGenre" class="sr-only">Género del libro</label>
+                    <input type="text" id="bookGenre" placeholder="Género" required>
+                    
+                    <label for="bookPrice" class="sr-only">Precio del libro</label>               
+                    <input type="number" id="bookPrice" placeholder="Precio (ej: 19.99)" step="0.01" min="0" required>
+                    
+                    <label for="bookImage" class="sr-only">URL de la imagen del libro</label>
+                    <input type="url" id="bookImage" placeholder="URL Imagen" required>
+                    
+                    <label for="bookSynopsis" class="sr-only">Sinopsis del libro</label>
+                    <textarea id="bookSynopsis" placeholder="Sinopsis"></textarea>
+                    
+                    <button type="submit">Guardar Libro</button>
+                </form>
+                
+                <h3>Libros Existentes</h3>
+                <div class="buscador-admin">
+                    <label for="adminSearch" class="sr-only">Buscar en lista de libros</label>
+                    <input type="text" id="adminSearch" placeholder="Buscar libro en la lista..." onkeyup="filterAdminList()">
+                </div>
+                
+                <ul id="bookList" role="list">
+                    </ul>
+            </div>
+        </section>
+
+    </main>
+    
+    <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-content">
+            <h2 id="modal-titulo">Acceso Administrador</h2>
+            
+            <label for="adminPass" class="sr-only">Contraseña de administrador</label>
+            <input type="password" id="adminPass" placeholder="Contraseña">
+            
+            <button onclick="checkPassword()">Ingresar</button>
+            <span id="adminMsg" role="alert" aria-live="polite"></span>
+            
+            <button onclick="closeAdminModal()" style="margin-top:10px;background:var(--color-secondary);color:var(--color-text);">Cancelar</button>
+        </div>
+    </div>
+    <div id="bookDetailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+    <div class="modal-content book-detail-content">
+        <button class="close-modal-btn" onclick="closeBookDetailModal()">×</button>
+        
+        <div class="detail-content">
+            <div id="bookDetail"> 
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="changePassModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pass-modal-title">
+        <div class="modal-content">
+            <h2 id="pass-modal-title">Cambiar Contraseña</h2>
+            
+            <label for="currentPass" class="sr-only">Contraseña Actual</label>
+            <input type="password" id="currentPass" placeholder="Contraseña Actual">
+            
+            <label for="newPass" class="sr-only">Nueva Contraseña</label>
+            <input type="password" id="newPass" placeholder="Nueva Contraseña">
+            
+            <label for="confirmNewPass" class="sr-only">Confirmar Nueva Contraseña</label>
+            <input type="password" id="confirmNewPass" placeholder="Confirmar Nueva Contraseña">
+            
+            <button onclick="changeAdminPassword()">Actualizar</button>
+            <span id="passMsg" role="alert" aria-live="polite"></span>
+            
+            <button onclick="closeChangePassModal()" style="margin-top:10px;background:var(--color-secondary);color:var(--color-text);">Cancelar</button>
+        </div>
+    </div>
+
+
+    <footer id="footer">
+        <div class="redes-footer">
+            <a href="https://wa.me/59172318050" target="_blank" aria-label="Abrir chat de WhatsApp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Logo de WhatsApp" class="red-logo">
+            </a>
+            <a href="https://www.instagram.com/librerialectura?igsh=dGJqeTd3Y3hqMWZy" target="_blank" aria-label="Visitar perfil de Instagram">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Logo de Instagram" class="red-logo">
+            </a>
+            <a href="https://www.facebook.com/libreria.lectura.viva?mibextid=ZbWKwL" target="_blank" aria-label="Visitar página de Facebook">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Logo de Facebook" class="red-logo">
+            </a>
+        </div>
+        <p>&copy; 2025 Librería Lectura Viva. Todos los derechos reservados.</p>
+        <p>Hecho .</p>
+    </footer>
+
+    <script src="script.js"></script>
+    </body>
+</html>
